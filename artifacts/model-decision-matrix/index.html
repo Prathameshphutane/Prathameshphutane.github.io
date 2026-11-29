@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a Pre-Trained Model: A Decision Matrix | Prathamesh Phutane</title>
+<meta name="description" content="Portfolio artifact: a decision matrix comparing seven pre-trained models across NLP and generative AI, computer vision and tabular data on size, accuracy, speed and explainability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .crumbs { padding-top: 28px; font-size: 14px; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); }
+  .a-head { padding: 26px 0 36px; }
+  .a-head h1 { font-size: clamp(32px, 5vw, 48px); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+  .preview { padding: 0; overflow: hidden; }
+  .preview a { display: block; }
+  .preview img { width: 100%; max-height: 640px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+  .preview .bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 20px; }
+  .preview .bar span { color: var(--muted); font-size: 14px; }
+
+  .toc { position: sticky; top: 86px; font-size: 14px; }
+  .toc a { display: block; color: var(--muted); text-decoration: none; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); }
+  .toc a:hover { color: var(--ink); border-left-color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding: 56px 0 24px; }
+  article.write-up section { padding-bottom: 34px; margin-bottom: 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+  article.write-up section:last-child { border-bottom: 0; }
+  article.write-up h2 { font-size: 25px; margin-bottom: 12px; }
+  article.write-up ol, article.write-up ul { padding-left: 22px; margin: 0 0 16px; }
+  article.write-up li { margin-bottom: 8px; }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tool { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14.5px; }
+  .tool b { display: block; }
+  .tool span { color: var(--muted); }
+  .refs li { font-size: 14.5px; }
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: 18px 20px; }
+  .callout p:last-child { margin: 0; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding-top: 40px; }
+    .toc { display: none; }
+    .tool-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="mono">PP</span>Prathamesh Phutane</a>
+    <ul>
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#artifacts">Artifacts</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../../#artifacts">Artifacts</a> / Choosing a Pre-Trained Model</div>
+
+  <header class="a-head">
+    <p class="eyebrow">Artifact 5 &middot; Decision Matrix</p>
+    <h1>Choosing a Pre-Trained Model: A Decision Matrix</h1>
+    <p class="lede">A color-coded decision matrix that compares seven pre-trained models across NLP and generative AI, computer vision and tabular data. It rates each one on model size, accuracy, speed and explainability, and recommends which model fits which kind of project.</p>
+    <div class="meta">
+      <span class="pill">7 models</span>
+      <span class="pill">3 domains</span>
+      <span class="pill">Size, accuracy, speed, explainability</span>
+    </div>
+  </header>
+
+  <div class="card preview">
+    <a href="matrix.html"><img src="matrix-preview.png" alt="Preview of the Choosing a Pre-Trained Model decision matrix"></a>
+    <div class="bar">
+      <span>The full matrix is one wide page. Open it in the browser or download it.</span>
+      <div class="btn-row">
+        <a class="btn primary" href="matrix.html">Open the matrix</a>
+        <a class="btn" href="Model_Decision_Matrix.pdf" download>Download PDF</a>
+        <a class="btn" href="Model_Decision_Matrix.png" download>Download PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Sections">
+      <a href="#introduction">Introduction</a>
+      <a href="#description">Description</a>
+      <a href="#objective">Objective</a>
+      <a href="#process">Process</a>
+      <a href="#findings">Key Findings</a>
+      <a href="#challenges">Challenges and Solutions</a>
+      <a href="#tools">Tools and Technologies</a>
+      <a href="#value">Value Proposition</a>
+      <a href="#unique">Unique Value</a>
+      <a href="#relevance">Relevance</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <article class="write-up">
+      <section id="introduction">
+        <h2>Introduction</h2>
+        <p>Picking a pre-trained model is rarely about finding the "best" one. It is about finding the best fit. A model that tops a leaderboard may be too large to run on a phone, too slow for a live app, or too much of a black box for a bank that has to explain why it denied a loan. Every model sits somewhere on a trade-off between size, accuracy and speed, and moving toward one usually means giving up some of another.</p>
+        <p>Explainability is the fourth factor that often gets overlooked. In healthcare, finance and hiring, people affected by an AI decision may have a right to know why it was made. This matrix puts all four factors side by side so the trade-offs are visible at a glance.</p>
+      </section>
+
+      <section id="description">
+        <h2>Description</h2>
+        <p>The matrix is a single wide page with downloadable PDF and PNG versions. It compares seven models grouped into three domains:</p>
+        <ol>
+          <li><strong>NLP and generative AI:</strong> GPT-4o (large, closed and hosted), Llama 3.1 8B (mid-sized with open weights) and DistilBERT (small, built for understanding rather than generating text).</li>
+          <li><strong>Computer vision:</strong> MobileNetV3-Large (built for phones) and EfficientNet-B7 (built for maximum accuracy).</li>
+          <li><strong>Tabular data:</strong> LightGBM (gradient-boosted trees) and TabPFN (a transformer pre-trained on synthetic tables).</li>
+        </ol>
+        <p>Each model is rated Strong, Moderate or Weak on model size, accuracy, speed and explainability, with the key figure behind each rating and a one-line "best for" use case.</p>
+      </section>
+
+      <section id="objective">
+        <h2>Objective</h2>
+        <p>The goal was to research pre-trained models across different domains, analyze how they balance size, accuracy, speed and explainability, and turn that analysis into a practical tool for choosing a model. This artifact shows a different skill from my earlier infographics and presentation: structured evaluation, where several options are scored against the same criteria to support a decision.</p>
+      </section>
+
+      <section id="process">
+        <h2>Process</h2>
+        <ol>
+          <li><strong>Selecting models.</strong> I chose widely used models that show contrasting trade-offs within each domain, such as a phone-sized vision model next to a high-accuracy one.</li>
+          <li><strong>Collecting data.</strong> For each model, I gathered size (parameter count), accuracy (MMLU for general-knowledge language models, GLUE for language understanding, and ImageNet top-1 for images) and speed (published latency or relative speed) from the original research papers, official model cards and OpenAI's published evaluations.</li>
+          <li><strong>Rating.</strong> I rated each model against the others in its own domain, because the benchmarks differ across domains and the numbers come from different hardware.</li>
+          <li><strong>Recommending.</strong> For every model, I wrote the scenario it fits best and the situations where it should be avoided.</li>
+          <li><strong>Design and build.</strong> I used traffic-light colors paired with word labels and one to three filled dots, so no information depends on color alone. I grouped models by domain with simple line icons, then built the page in HTML and CSS.</li>
+          <li><strong>Review.</strong> I checked every figure against its source and confirmed that the text meets accessible contrast levels.</li>
+        </ol>
+      </section>
+
+      <section id="findings">
+        <h2>Key Findings and Recommendations</h2>
+        <ul>
+          <li><strong>NLP:</strong> GPT-4o leads Llama 3.1 8B by about 16 points on MMLU (88.7% vs. 73.0%), but Llama's open weights let a company keep its data in-house. DistilBERT keeps 97% of BERT-base's language understanding while running 60% faster, which makes it ideal for high-volume classification.</li>
+          <li><strong>Vision:</strong> EfficientNet-B7 is about 12 times larger than MobileNetV3-Large for a gain of about 9 points on ImageNet (84.3% vs. 75.2%). MobileNetV3 suits offline phone apps, and EfficientNet-B7 suits server-side work where accuracy is critical.</li>
+          <li><strong>Tabular:</strong> LightGBM is small, fast, explainable and often the most accurate, which makes it the best choice for regulated decisions like credit scoring. TabPFN can beat heavily tuned baselines on small datasets in seconds.</li>
+        </ul>
+        <div class="callout"><p><strong>Key takeaway:</strong> no model wins on every criterion. Start from the project's limits (where the model runs, how fast it must respond, how sensitive the data is and whether decisions must be explained), then pick the most accurate model that fits.</p></div>
+      </section>
+
+      <section id="challenges">
+        <h2>Challenges and Solutions</h2>
+        <p>The biggest challenge was that published numbers are not directly comparable. Each paper uses different hardware, and accuracy is measured on different benchmarks in each domain. I solved this by rating models only against others in the same domain and stating that limitation clearly. A second challenge was GPT-4o, whose size OpenAI does not disclose. Instead of guessing, I marked it as undisclosed and treated that lack of transparency as part of its explainability rating.</p>
+      </section>
+
+      <section id="tools">
+        <h2>Tools and Technologies Used</h2>
+        <div class="tool-grid">
+          <div class="tool"><b>HTML5 and CSS3</b><span>Grid layout and color-coded rating cells</span></div>
+          <div class="tool"><b>SVG</b><span>Line icons for each domain</span></div>
+          <div class="tool"><b>Google Fonts</b><span>Space Grotesk and Inter typefaces</span></div>
+          <div class="tool"><b>Google Chrome</b><span>Testing and exporting the PDF and PNG versions</span></div>
+          <div class="tool"><b>GitHub and GitHub Pages</b><span>Version control and hosting</span></div>
+          <div class="tool"><b>Primary research sources</b><span>Original papers, model cards and published benchmarks</span></div>
+        </div>
+      </section>
+
+      <section id="value">
+        <h2>Value Proposition</h2>
+        <p>This artifact shows that I can evaluate AI options the way a team actually has to: against real constraints like cost, hardware, privacy and compliance, not just leaderboard scores. My experience in tax technology, where systems must be accurate and every rule must be explainable, shapes how I weigh explainability alongside performance.</p>
+      </section>
+
+      <section id="unique">
+        <h2>Unique Value</h2>
+        <p>Most model comparisons focus on accuracy within a single domain. This matrix covers language, vision and tabular data in one view, adds explainability as a full criterion, and pairs every model with both a recommended use and the situations where it should be avoided.</p>
+      </section>
+
+      <section id="relevance">
+        <h2>Relevance</h2>
+        <p>Choosing the right pre-trained model is one of the first decisions in almost every AI project, and a poor choice can make a product too slow, too costly or impossible to explain. This artifact builds on my earlier work on explainable AI and gives students, developers and managers a quick, evidence-based starting point for that decision.</p>
+      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ul class="refs">
+          <li>Grinsztajn, L., Oyallon, E., &amp; Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? In <em>Advances in Neural Information Processing Systems 35</em>. <a href="https://arxiv.org/abs/2207.08815">https://arxiv.org/abs/2207.08815</a></li>
+          <li>Hollmann, N., M&uuml;ller, S., Purucker, L., et al. (2025). Accurate predictions on small data with a tabular foundation model. <em>Nature, 637</em>(8045), 319&ndash;326. <a href="https://doi.org/10.1038/s41586-024-08328-6">https://doi.org/10.1038/s41586-024-08328-6</a></li>
+          <li>Howard, A., Sandler, M., Chu, G., et al. (2019). Searching for MobileNetV3. In <em>Proceedings of the IEEE/CVF International Conference on Computer Vision</em>. <a href="https://arxiv.org/abs/1905.02244">https://arxiv.org/abs/1905.02244</a></li>
+          <li>Ke, G., Meng, Q., Finley, T., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. In <em>Advances in Neural Information Processing Systems 30</em> (pp. 3146&ndash;3154). <a href="https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree">https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree</a></li>
+          <li>Meta. (2024). <em>Llama 3.1 8B Instruct model card</em>. <a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct</a></li>
+          <li>OpenAI. (2024). <em>simple-evals: GPT-4o benchmark results</em> [Data set]. GitHub. <a href="https://github.com/openai/simple-evals">https://github.com/openai/simple-evals</a></li>
+          <li>Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). <em>DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter</em>. arXiv. <a href="https://arxiv.org/abs/1910.01108">https://arxiv.org/abs/1910.01108</a></li>
+          <li>Tan, M., &amp; Le, Q. V. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. In <em>Proceedings of the 36th International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/1905.11946">https://arxiv.org/abs/1905.11946</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Prathamesh Phutane</span>
+    <a href="../../#artifacts">Back to all artifacts</a>
+  </div>
+</footer>
+
+</body>
+</html>
